@@ -4,7 +4,7 @@ import { attachOnboardingTourRoutes, createOnboardingTourState } from './onboard
 const UNLINKED_MEMBER_TODAY_BODY =
   'Khi hồ sơ của bạn được liên kết và có lịch thuốc, dải tuần cùng các buổi uống sẽ hiện tại đây để bạn theo dõi và bấm Đã dùng.';
 
-test('TC-863 / SPEC-082: Thành viên chưa liên kết đi hết 4 bước auto-tour, giữ Bước 3 tại /profiles và lưu hoàn tất', async ({
+test('TC-863 / E37-S4-T7: Thành viên chưa liên kết đi hết 4 bước auto-tour, giữ Bước 3 tại /me/medications (không qua /profiles) và lưu hoàn tất', async ({
   page,
 }) => {
   const visitedPaths: string[] = [];
@@ -27,19 +27,19 @@ test('TC-863 / SPEC-082: Thành viên chưa liên kết đi hết 4 bước auto
   await expect(popover.locator('.driver-popover-title')).toHaveText('Chào mừng đến với AN GEN');
   await expect(popover.locator('.driver-popover-progress-text')).toHaveText('1 / 4');
 
-  // Bước 2 tại /: khoanh .profile-home-shell và hiện lời dẫn khi chưa có .today-shell.
+  // Bước 2 tại /me/week: khoanh .today-shell và hiện lời dẫn khi chưa có lịch thuốc.
   await popover.getByRole('button', { name: 'Tiếp', exact: true }).click();
   await expect(popover.locator('.driver-popover-progress-text')).toHaveText('2 / 4');
   await expect(popover.locator('.driver-popover-title')).toHaveText('Liều trong tuần');
   await expect(popover.locator('.driver-popover-description')).toHaveText(UNLINKED_MEMBER_TODAY_BODY);
   await expect(page).toHaveURL(/\/me\/week$/);
-  await expect(page.locator('.profile-home-shell.driver-active-element')).toBeVisible();
+  await expect(page.locator('.today-shell.driver-active-element')).toBeVisible();
 
-  // Bước 3 tại /profiles: khoanh RecipientNotice và không chuyển sang /me/medications.
+  // Bước 3 tại /me/medications: khoanh RecipientNotice và không đi qua /profiles.
   await popover.getByRole('button', { name: 'Tiếp', exact: true }).click();
   await expect(popover.locator('.driver-popover-progress-text')).toHaveText('3 / 4');
   await expect(popover.locator('.driver-popover-title')).toHaveText('Các tính năng trong Hồ sơ của tôi');
-  await expect(page).toHaveURL(/\/profiles$/);
+  await expect(page).toHaveURL(/\/me\/medications$/);
   await expect(
     page.locator('section[aria-labelledby="recipient-notice-title"].driver-active-element'),
   ).toBeVisible();
@@ -59,6 +59,6 @@ test('TC-863 / SPEC-082: Thành viên chưa liên kết đi hết 4 bước auto
   await popover.getByRole('button', { name: 'Bắt đầu dùng', exact: true }).click();
   await expect(popover).toBeHidden();
   expect(state.completions).toEqual([{ csrf: 'csrf-tour' }]);
-  expect(visitedPaths).not.toContain('/me/medications');
+  expect(visitedPaths).not.toContain('/profiles');
   expect(visitedPaths).not.toContain('/my-profile');
 });

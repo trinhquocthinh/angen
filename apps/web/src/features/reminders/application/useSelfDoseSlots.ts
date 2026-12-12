@@ -1,14 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MedicationRequestError } from '@src/features/medications/application/MedicationRequestError';
 import type { ProfileSession } from '@src/features/profiles/application/ports';
+import { profileScopeKey } from '@src/features/profiles/application/profileScopeKey';
 import { invalidateTodayDoses } from '@src/features/today/application/invalidateTodayDoses';
 import type { DoseSlotTimes, SelfDoseSlotRepository } from './ports';
 
 // SPEC-025 / BR-005 ngoại lệ 4: tài khoản liên kết đọc và tự chỉnh khung giờ nhắc của hồ sơ mình.
+// Đặt dưới profileScopeKey để rút đồng thuận/gỡ liên kết (BR-047) trên cùng trang /account tự làm mới ngay.
 export function useSelfDoseSlots(repository: SelfDoseSlotRepository, session: ProfileSession) {
   const client = useQueryClient();
   const profileId = session.account.healthProfileId;
-  const key = ['self-dose-slots', session.account.id, session.family?.id, profileId] as const;
+  const key = [...profileScopeKey(session), 'self-dose-slots', profileId] as const;
   const query = useQuery({
     queryKey: key,
     enabled: Boolean(session.family && profileId),

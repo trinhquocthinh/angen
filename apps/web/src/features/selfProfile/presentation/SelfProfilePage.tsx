@@ -1,5 +1,6 @@
 import { useCurrentSession } from '@src/features/auth/application/useCurrentSession';
 import { fetchCurrentSession } from '@src/features/auth/infrastructure/fetchCurrentSession';
+import { OnboardingTour } from '@src/features/guide/presentation/tour/OnboardingTour';
 import { useProfilesWorkspace } from '@src/features/profiles/application/useProfilesWorkspace';
 import { createProfilesRepository } from '@src/features/profiles/infrastructure/createProfilesRepository';
 import { ProfileFrame } from '@src/features/profiles/presentation/components/ProfileFrame';
@@ -19,6 +20,7 @@ export function SelfProfilePage({ section, issueId }: Props) {
   return (
     <ProfileFrame session={session.data} profiles={workspace.profiles.data ?? []} logout={workspace.logout}>
       <SelfProfileContent session={session.data} section={section} issueId={issueId} />
+      {session.data.role === 'member' && <OnboardingTour session={session.data} firstProfileId={null} />}
     </ProfileFrame>
   );
 }

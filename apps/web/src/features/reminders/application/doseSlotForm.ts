@@ -10,11 +10,22 @@ export const DOSE_SLOTS = [
 export type DailySlot = (typeof DOSE_SLOTS)[number]['slot'];
 export type DoseSlotForm = Record<DailySlot, string>;
 const emptyDoseSlotForm: DoseSlotForm = { morning: '', noon: '', afternoon: '', evening: '' };
+export const DEFAULT_DOSE_SLOT_FORM: DoseSlotForm = {
+  morning: '07:30',
+  noon: '12:00',
+  afternoon: '17:00',
+  evening: '20:30',
+};
 
 type Validation = { ok: true; slots: DoseSlotTimes } | { ok: false; slot: DailySlot; message: string };
 
-export const toDoseSlotForm = (saved: DoseSlotList): DoseSlotForm =>
-  saved.reduce((form, item) => ({ ...form, [item.slot]: item.time }), emptyDoseSlotForm);
+// Phương án A (E37-S4-T7): hồ sơ chưa từng lưu buổi nào tự điền sẵn 4 mốc mặc định; nếu vừa chủ động lưu rỗng (prefillDefaults=false) hoặc đã lưu >= 1 buổi thì giữ nguyên.
+export const toDoseSlotForm = (saved: DoseSlotList, prefillDefaults = true): DoseSlotForm =>
+  saved.length === 0
+    ? prefillDefaults
+      ? { ...DEFAULT_DOSE_SLOT_FORM }
+      : { ...emptyDoseSlotForm }
+    : saved.reduce((form, item) => ({ ...form, [item.slot]: item.time }), emptyDoseSlotForm);
 
 // Báo sớm lỗi thứ tự Sáng < Trưa < Chiều < Tối (BR-036) trên buổi đi sau; API vẫn kiểm lại.
 export function validateDoseSlotForm(form: DoseSlotForm): Validation {

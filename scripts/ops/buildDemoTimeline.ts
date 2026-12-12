@@ -7,7 +7,7 @@ export function buildDemoTimeline(today: string, weeks: number) {
     const progress = index / Math.max(1, count - 1);
     const slots = (['morning', 'evening'] as const).map((slot, slotIndex) => {
       const sequence = index * 2 + slotIndex;
-      const scheduledAt = vnTimestamp(date, slot === 'morning' ? '07:30' : '20:00');
+      const scheduledAt = vnTimestamp(date, slot === 'morning' ? '07:30' : '20:30');
       return {
         slot,
         scheduledAt,

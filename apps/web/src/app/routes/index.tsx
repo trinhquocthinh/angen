@@ -15,7 +15,11 @@ export const Route = createFileRoute('/')({
       return <Navigate to="/profiles" search={tour ? { tour } : {}} replace />;
     }
     if (session.data?.role === 'member') {
-      return <Navigate to="/me/week" search={tour ? { tour } : {}} replace />;
+      const target =
+        session.data.hasMedicationData === false || !session.data.account.healthProfileId
+          ? '/me/medications'
+          : '/me/week';
+      return <Navigate to={target} search={tour ? { tour } : {}} replace />;
     }
     return <TodayPage />;
   },

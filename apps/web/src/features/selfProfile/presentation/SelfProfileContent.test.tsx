@@ -112,9 +112,12 @@ describe('SPEC-042, Design §9.5 — trang "Hồ sơ của tôi"', () => {
     for (const text of ['Sửa ngày hẹn', 'Nhập tay', 'Tải ảnh', '/profiles/', '/upload', 'Tóm tắt đi khám'])
       expect(html).not.toContain(text);
   });
-  it('chưa liên kết: chỉ có thông báo, không dựng hồ sơ rỗng và không gọi route dữ liệu', () => {
+  it('chưa liên kết: hiện RecipientNotice kèm lối dẫn Nhà của tôi và Tài khoản, không gọi route dữ liệu', () => {
     const { html, sections } = render(unlinked, null);
-    expect(html).toContain('Tài khoản chưa liên kết hồ sơ sức khỏe.');
+    expect(html).toContain('Bạn là thành viên nhận nhắc thuốc');
+    expect(html).toContain('aria-labelledby="recipient-notice-title"');
+    expect(html).toContain('href="/family/home"');
+    expect(html).toContain('href="/account"');
     expect(html).not.toContain('Thuốc hôm nay');
     expect(sections).toHaveLength(0);
   });

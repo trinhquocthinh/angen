@@ -1,6 +1,12 @@
 import { Link } from '@tanstack/react-router';
 
-export function TodayHeader({ main }: { main: boolean }) {
+export function TodayHeader({
+  main,
+  hasLinkedProfile = true,
+}: {
+  main: boolean;
+  hasLinkedProfile?: boolean;
+}) {
   return (
     <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex min-w-0 flex-col gap-1">
@@ -13,9 +19,9 @@ export function TodayHeader({ main }: { main: boolean }) {
             : 'Xem theo mốc buổi và giờ thuốc của bạn trong tuần.'}
         </p>
       </div>
-      {!main && (
-        <Link to="/profiles" className="elder-hide today-header-link">
-          Quản lý liên kết hồ sơ
+      {!main && hasLinkedProfile && (
+        <Link to="/me/medications" className="elder-hide today-header-link">
+          Hồ sơ của tôi
         </Link>
       )}
     </header>

@@ -22,17 +22,14 @@ export function AccountReminderSettingsCard({
   initialProfileId,
 }: Props) {
   if (!session.family) return null;
-  const isMain = session.role === 'main';
   return (
     <section className="account-card" aria-labelledby="account-reminder-heading">
-      <div className="mb-4">
+      <div>
         <h2 id="account-reminder-heading" className="account-card-title">
           Cài đặt giờ nhắc thuốc
         </h2>
         <p className="mt-1 text-caption text-text-secondary">
-          {isMain
-            ? 'Khung giờ mặc định cho 4 buổi trong ngày theo giờ Việt Nam. Bạn có thể chỉnh riêng cho từng hồ sơ.'
-            : 'Khung giờ mặc định cho 4 buổi trong ngày theo giờ Việt Nam cho hồ sơ của bạn.'}
+          Khung giờ mặc định 4 buổi theo giờ Việt Nam. Để trống buổi không cần nhắc.
         </p>
       </div>
       <Suspense

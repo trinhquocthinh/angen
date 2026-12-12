@@ -1,6 +1,7 @@
 import { MedicationRequestError } from '@src/features/medications/application/MedicationRequestError';
 import type { ProfileSession } from '@src/features/profiles/application/ports';
 import { ProfileIdentityHero } from '@src/features/profiles/presentation/components/ProfileIdentityHero';
+import { RecipientNotice } from '@src/features/profiles/presentation/components/RecipientNotice';
 import { resolveSelfSection, type SelfSectionKey } from '../application/selfSections';
 import { useSelfProfile } from '../application/useSelfProfile';
 import { selfProfileRepository as repository } from './selfProfileRepository';
@@ -20,7 +21,13 @@ type Props = { session: ProfileSession; section: SelfSectionKey | undefined; iss
 // Design §9.5: chỉ dựng nội dung sức khỏe khi hồ sơ đã đồng thuận; dùng chung Hero + Bento 3D với /profiles/:id.
 export function SelfProfileContent({ session, section, issueId }: Props) {
   const summary = useSelfProfile(repository, session);
-  if (!session.account.healthProfileId) return <Notice text={NOT_LINKED} />;
+  if (!session.account.healthProfileId) {
+    return (
+      <div className="profile-home-shell flex flex-col gap-4">
+        <RecipientNotice showLinks />
+      </div>
+    );
+  }
   if (summary.isError) {
     if (summary.error instanceof MedicationRequestError && summary.error.status === 404)
       return <Notice text={NOT_LINKED} />;

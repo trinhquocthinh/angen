@@ -20,7 +20,14 @@ export interface ResolvedStepDestination {
   selectorOverride?: string;
 }
 
-const TOUR_ABORT_PREFIXES = ['/login', '/register', '/waiting', '/invite', '/verify-email'] as const;
+const TOUR_ABORT_PREFIXES = [
+  '/login',
+  '/register',
+  '/waiting',
+  '/invite',
+  '/link-invite',
+  '/verify-email',
+] as const;
 
 export function resolveStepDestination(
   step: Pick<TourStep, 'route'>,
@@ -55,7 +62,7 @@ export function resolveStepDestination(
         };
       }
       return {
-        target: { to: '/profiles' },
+        target: { to: '/me/medications' },
         selectorOverride: 'section[aria-labelledby="recipient-notice-title"], .profile-home-shell',
       };
   }

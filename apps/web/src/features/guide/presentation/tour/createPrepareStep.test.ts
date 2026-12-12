@@ -70,7 +70,7 @@ describe('createPrepareStep', () => {
     expect(findAnchor).toHaveBeenCalledWith('today-workspace', undefined);
   });
 
-  it('TC-863: thành viên chưa liên kết hồ sơ ở bước member-profile không nhảy sang /me/medications mà dừng tại /profiles', async () => {
+  it('TC-863: thành viên chưa liên kết hồ sơ ở bước member-profile đi tới /me/medications với neo RecipientNotice', async () => {
     const memberProfileStep = tourStepsForRole('member')[2]!;
     const noticeElement = { id: 'recipient-notice' } as unknown as Element;
     const { router, navigated } = createFakeRouter({ pathname: '/', search: {} });
@@ -88,8 +88,8 @@ describe('createPrepareStep', () => {
     const resolved = await prepareStep(memberProfileStep, new AbortController().signal);
 
     expect(resolved).toBe(noticeElement);
-    expect(navigated).toEqual([{ to: '/profiles' }]);
-    expect(router.state.location.pathname).toBe('/profiles');
+    expect(navigated).toEqual([{ to: '/me/medications' }]);
+    expect(router.state.location.pathname).toBe('/me/medications');
     expect(findAnchor).toHaveBeenCalledWith(
       'self-profile-tabs',
       'section[aria-labelledby="recipient-notice-title"], .profile-home-shell',

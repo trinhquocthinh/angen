@@ -151,12 +151,13 @@ describe('Trình bày màn Liều trong tuần (SPEC-089)', () => {
     expect(memberHtml).not.toContain('/reminders');
   });
 
-  it('SPEC-089: tiêu đề dùng Liều trong tuần và giữ lối quản lý liên kết cho tài khoản liên kết', () => {
+  it('SPEC-089: tiêu đề dùng Liều trong tuần và giữ lối Hồ sơ của tôi cho tài khoản liên kết', () => {
     const mainHtml = renderToStaticMarkup(<TodayHeader main />);
     expect(mainHtml).toContain('Liều trong tuần');
-    expect(mainHtml).not.toContain('Quản lý liên kết hồ sơ');
-    const memberHtml = renderToStaticMarkup(<TodayHeader main={false} />);
+    expect(mainHtml).not.toContain('Hồ sơ của tôi');
+    const memberHtml = renderToStaticMarkup(<TodayHeader main={false} hasLinkedProfile />);
     expect(memberHtml).toContain('Liều trong tuần');
-    expect(memberHtml).toContain('Quản lý liên kết hồ sơ');
+    expect(memberHtml).toContain('Hồ sơ của tôi');
+    expect(memberHtml).toContain('href="/me/medications"');
   });
 });

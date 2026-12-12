@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import { useLocation, useRouter } from '@tanstack/react-router';
 import type { ProfileSession } from '@src/features/profiles/application/ports';
-import type { TourDestinationTarget, TourRouteContext } from '../../application/resolveStepDestination';
+import {
+  isTourAbortedPath,
+  type TourDestinationTarget,
+  type TourRouteContext,
+} from '../../application/resolveStepDestination';
 import { resolveTourSteps } from '../../application/resolveTourSteps';
 import { useOnboardingTour } from '../../application/useOnboardingTour';
 import type { TourStep } from '../../domain/tourSteps';
@@ -67,7 +71,8 @@ function launchTourEffect(
           subscribeLocation: (listener) =>
             router.subscribe('onResolved', () => listener(router.state.location.pathname)),
         });
-        if (cancelled) stop();
+        // Nếu trang khởi chạy unmount do chính tour chuyển sang bước trên route hợp lệ khác thì giữ nguyên tour đang chạy.
+        if (cancelled && isTourAbortedPath(router.state.location.pathname)) stop();
       },
     );
   });
@@ -92,6 +97,8 @@ export function OnboardingTour({
       void router.navigate({ to: '/', search: {}, replace: true });
     } else if (path === '/me/week') {
       void router.navigate({ to: '/me/week', search: {}, replace: true });
+    } else if (path === '/me/medications') {
+      void router.navigate({ to: '/me/medications', search: {}, replace: true });
     }
   }, [router]);
 

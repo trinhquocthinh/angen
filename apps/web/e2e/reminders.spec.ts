@@ -7,13 +7,22 @@ import { reminderLayoutCases } from './reminderLayoutCases.js';
 const settingsPath = `/profiles/${REMINDER_PROFILE_ID}/reminders`;
 reminderLayoutCases();
 
-test('SPEC-081 — từ trạng thái rỗng lưu giờ và người nhận, giữ payload và CSRF', async ({ page }) => {
+test('SPEC-081 — Phương án A: trạng thái rỗng tự điền mặc định 4 buổi, chỉnh/lưu giờ và người nhận giữ payload và CSRF', async ({
+  page,
+}) => {
   const state = await reminderFixture(page, true);
   await page.goto(settingsPath);
   const card = page.getByRole('region', { name: 'Cài đặt giờ nhắc thuốc' });
-  await expect(card.getByText('Chưa thiết lập khung giờ nhắc.', { exact: true })).toBeVisible();
+  await expect(
+    card.getByText('Đang điền sẵn giờ mặc định 07:30 · 12:00 · 17:00 · 20:30 — bấm Lưu để áp dụng.', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(card.getByLabel('Sáng', { exact: true })).toHaveValue('07:30');
+  await expect(card.getByLabel('Tối', { exact: true })).toHaveValue('20:30');
   await expect(card.getByText('Chưa chỉ định người nhận nhắc.', { exact: true })).toBeVisible();
-  await card.getByLabel('Sáng', { exact: true }).fill('07:30');
+  await card.getByLabel('Trưa', { exact: true }).fill('');
+  await card.getByLabel('Chiều', { exact: true }).fill('');
   await card.getByLabel('Tối', { exact: true }).fill('20:00');
   await card.getByRole('button', { name: 'Lưu giờ nhắc thuốc', exact: true }).click();
   await expect(card.getByRole('status').filter({ hasText: 'Đã lưu khung giờ nhắc.' })).toBeVisible();
@@ -26,8 +35,12 @@ test('SPEC-081 — từ trạng thái rỗng lưu giờ và người nhận, gi�
   ]);
   await page.reload();
   await expect(card.getByLabel('Sáng', { exact: true })).toHaveValue('07:30');
+  await expect(card.getByLabel('Trưa', { exact: true })).toHaveValue('');
   await expect(card.getByRole('checkbox', { name: 'Lan', exact: true })).toBeChecked();
-  await expect(card.getByText('Chưa thiết lập khung giờ nhắc.', { exact: true })).toHaveCount(0);
+  await expect(card.getByText(/Đang điền sẵn giờ mặc định/)).toHaveCount(0);
+  await card.getByRole('button', { name: 'Đặt mặc định', exact: true }).click();
+  await expect(card.getByLabel('Trưa', { exact: true })).toHaveValue('12:00');
+  await expect(card.getByLabel('Tối', { exact: true })).toHaveValue('20:30');
 });
 
 test('SPEC-025 — giờ sai thứ tự chặn gửi và gắn lỗi vào đúng buổi', async ({ page }) => {

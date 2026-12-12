@@ -30,7 +30,7 @@ describe('resolveStepDestination', () => {
     });
   });
 
-  it('TC-863: thành viên đã liên kết đi tới /me/medications; chưa liên kết giữ tại /profiles với neo RecipientNotice', () => {
+  it('TC-863: thành viên đã liên kết hoặc chưa liên kết đều đi tới /me/medications với neo tương ứng', () => {
     const memberProfileStep = tourStepsForRole('member')[2]!;
     expect(
       resolveStepDestination(memberProfileStep, {
@@ -49,7 +49,7 @@ describe('resolveStepDestination', () => {
         isMember: true,
       }),
     ).toEqual({
-      target: { to: '/profiles' },
+      target: { to: '/me/medications' },
       selectorOverride: 'section[aria-labelledby="recipient-notice-title"], .profile-home-shell',
     });
   });
@@ -69,7 +69,16 @@ describe('resolveStepDestination', () => {
   });
 
   it('TC-864: nhận diện đúng các đường dẫn thoát tour tự huỷ', () => {
-    for (const path of ['/login', '/register', '/waiting', '/invite', '/invite/code-1', '/verify-email']) {
+    for (const path of [
+      '/login',
+      '/register',
+      '/waiting',
+      '/invite',
+      '/invite/code-1',
+      '/link-invite',
+      '/link-invite/code-1',
+      '/verify-email',
+    ]) {
       expect(isTourAbortedPath(path)).toBe(true);
     }
     for (const path of ['/', '/review', '/family/home', '/profiles/p-1', '/my-profile']) {

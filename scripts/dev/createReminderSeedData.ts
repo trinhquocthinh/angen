@@ -6,7 +6,7 @@ export function createReminderSeedData(profileId: string) {
       { slot: 'morning' as const, timeOfDay: '07:30' },
       { slot: 'noon' as const, timeOfDay: '12:00' },
       { slot: 'afternoon' as const, timeOfDay: '17:00' },
-      { slot: 'evening' as const, timeOfDay: '20:00' },
+      { slot: 'evening' as const, timeOfDay: '20:30' },
     ],
     medications: [
       {

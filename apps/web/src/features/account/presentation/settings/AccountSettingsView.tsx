@@ -54,35 +54,41 @@ export function AccountSettingsView({
   return (
     <div className="account-settings">
       <h1 className="account-settings-heading">Tài khoản</h1>
-      <AccountTextSizeCard />
+      <AccountProfileCard profile={profile} session={session} />
+      <div className={session.hasLocalCredential ? 'account-bento-grid' : 'account-bento-single'}>
+        <AccountEmailCard
+          emailStatus={session.emailStatus}
+          state={emailState}
+          form={email.form}
+          editing={email.editing}
+          canChangeEmail={session.hasLocalCredential}
+          formError={email.formError}
+          verifyBusy={email.verifyBusy}
+          verifyNotice={email.verifyNotice}
+          verifyError={email.verifyError}
+          onOpenForm={email.openForm}
+          onCloseForm={email.closeForm}
+          onSubmitForm={email.submit}
+          onVerify={email.requestVerification}
+        />
+        {session.hasLocalCredential && <AccountPasswordCard />}
+      </div>
+      <div className="account-bento-grid">
+        <AccountTextSizeCard />
+        <AccountThemeCard />
+      </div>
       <AccountReminderSettingsCard
         session={session}
         profiles={reminderProfiles}
         profilesLoading={reminderProfilesLoading}
         initialProfileId={initialReminderProfileId}
       />
-      <AccountProfileCard profile={profile} />
-      <AccountEmailCard
-        emailStatus={session.emailStatus}
-        state={emailState}
-        form={email.form}
-        editing={email.editing}
-        canChangeEmail={session.hasLocalCredential}
-        formError={email.formError}
-        verifyBusy={email.verifyBusy}
-        verifyNotice={email.verifyNotice}
-        verifyError={email.verifyError}
-        onOpenForm={email.openForm}
-        onCloseForm={email.closeForm}
-        onSubmitForm={email.submit}
-        onVerify={email.requestVerification}
+      <AccountDataDeleteSection
+        session={session}
+        profiles={profiles}
+        helpCard={<AccountHelpCard hasFamily={session.family !== null} />}
+        onAccountDeleted={onAccountDeleted}
       />
-      <div className={session.hasLocalCredential ? 'account-bento-grid' : 'account-bento-single'}>
-        {session.hasLocalCredential && <AccountPasswordCard />}
-        <AccountThemeCard />
-      </div>
-      <AccountHelpCard hasFamily={session.family !== null} />
-      <AccountDataDeleteSection session={session} profiles={profiles} onAccountDeleted={onAccountDeleted} />
     </div>
   );
 }

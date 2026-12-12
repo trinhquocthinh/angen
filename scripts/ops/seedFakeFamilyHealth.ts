@@ -146,7 +146,9 @@ async function seedSlotsAndReminders(
   const scope = { familyId: ctx.familyId, healthProfileId: profileId };
   await tx.insert(doseSlots).values([
     { ...scope, slot: 'morning', timeOfDay: '07:30' },
-    { ...scope, slot: 'evening', timeOfDay: '20:00' },
+    { ...scope, slot: 'noon', timeOfDay: '12:00' },
+    { ...scope, slot: 'afternoon', timeOfDay: '17:00' },
+    { ...scope, slot: 'evening', timeOfDay: '20:30' },
   ]);
   await tx
     .insert(reminderRecipients)
@@ -170,7 +172,7 @@ async function seedSlotsAndReminders(
         ...scope,
         date: ctx.today,
         slot: 'evening',
-        scheduledAt: vnTimestamp(ctx.today, '20:00'),
+        scheduledAt: vnTimestamp(ctx.today, '20:30'),
         medications,
         sentAt: ctx.now,
       },

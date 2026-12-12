@@ -98,16 +98,14 @@ describe('TC-560 — tự gỡ liên kết từ trang chủ', () => {
     },
   );
   it.each(['confirmed', 'withdrawn'] as const)(
-    'TC-560: member %s vẫn có nút tự gỡ, không thấy hồ sơ khác',
+    'E37-S4-T7: member không còn render màn Hồ sơ gia đình (route chuyển sang /me/medications)',
     (status) => {
       const html = render('member', status);
-      expect(html.match(/>Gỡ liên kết<\/button>/g) ?? []).toHaveLength(1);
-      expect(html).not.toContain('Hồ sơ khác');
-      expect(html).not.toContain('Mức sử dụng của gia đình');
+      expect(html).toBe('');
     },
   );
-  it.each(['main', 'member'] as const)('TC-560: %s đã gỡ không hiện nút từ cache đồng thuận cũ', (role) => {
-    const html = render(role, 'withdrawn', false);
+  it('TC-560: main đã gỡ không hiện nút từ cache đồng thuận cũ', () => {
+    const html = render('main', 'withdrawn', false);
     expect(html).not.toContain('>Gỡ liên kết</button>');
     expect(html).not.toContain('Đồng thuận lưu thông tin sức khỏe');
   });

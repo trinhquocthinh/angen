@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { components } from '@src/shared/api/schema.gen';
 import { buildExportProfileOptions } from '@src/features/account/application/exportProfileOptions';
 import type { ExportableProfile } from '@src/features/account/application/ports';
@@ -12,10 +13,11 @@ import { AccountDeleteCard } from '@src/features/account/presentation/settings/A
 type Props = {
   session: components['schemas']['MeContextResponse'];
   profiles: readonly ExportableProfile[];
+  helpCard?: ReactNode;
   onAccountDeleted: () => Promise<void> | void;
 };
 
-export function AccountDataDeleteSection({ session, profiles, onAccountDeleted }: Props) {
+export function AccountDataDeleteSection({ session, profiles, helpCard, onAccountDeleted }: Props) {
   const exportOptions = buildExportProfileOptions(profiles, Boolean(session.family?.isOwner));
   const dataExport = useDataExport({
     csrfToken: session.csrfToken,
@@ -31,15 +33,18 @@ export function AccountDataDeleteSection({ session, profiles, onAccountDeleted }
 
   return (
     <>
-      <AccountDataExportCard
-        phase={dataExport.phase}
-        options={exportOptions}
-        selectedScope={dataExport.selectedScope}
-        actionLabel={dataExport.actionLabel}
-        downloadUrl={dataExport.downloadUrl}
-        onSelectScope={dataExport.selectScope}
-        onStartExport={() => void dataExport.startExport()}
-      />
+      <div className={helpCard ? 'account-bento-grid' : 'account-bento-single'}>
+        {helpCard}
+        <AccountDataExportCard
+          phase={dataExport.phase}
+          options={exportOptions}
+          selectedScope={dataExport.selectedScope}
+          actionLabel={dataExport.actionLabel}
+          downloadUrl={dataExport.downloadUrl}
+          onSelectScope={dataExport.selectScope}
+          onStartExport={() => void dataExport.startExport()}
+        />
+      </div>
       {session.hasLocalCredential && (
         <AccountDeleteCard
           hasLinkedProfile={session.account.healthProfileId !== null}

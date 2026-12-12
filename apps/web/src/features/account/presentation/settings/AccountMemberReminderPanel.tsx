@@ -1,13 +1,26 @@
+import { Link } from '@tanstack/react-router';
 import { MedicationRequestError } from '@src/features/medications/application/MedicationRequestError';
 import type { ProfileSession } from '@src/features/profiles/application/ports';
 import { useSelfDoseSlots } from '@src/features/reminders/application/useSelfDoseSlots';
 import { createSelfDoseSlotRepository } from '@src/features/reminders/infrastructure/createSelfDoseSlotRepository';
 import { DoseSlotSettingsForm } from '@src/features/reminders/presentation/DoseSlotSettingsForm';
-import { ReminderDeviceLink } from '@src/features/reminders/presentation/ReminderDeviceLink';
-import { ReminderSettingSection } from '@src/features/reminders/presentation/ReminderSettingSection';
+import { Button } from '@src/shared/ui/button/Button';
 import '@src/shared/styles/reminders.css';
 
 const selfDoseSlots = createSelfDoseSlotRepository();
+const NOTIFICATIONS_LINK_CLASS =
+  'inline-flex min-h-11 items-center text-caption font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+
+const MEMBER_PRIVACY_NOTE = (
+  <p className="text-caption text-text-secondary">
+    Nhắc thuốc gửi tới tài khoản liên kết · Màn hình khóa không hiện tên người hay tên thuốc
+  </p>
+);
+const MEMBER_NOTIFICATIONS_LINK = (
+  <Link to="/notifications" className={NOTIFICATIONS_LINK_CLASS}>
+    Cài đặt thông báo →
+  </Link>
+);
 
 export function AccountMemberReminderPanel({ session }: { session: ProfileSession }) {
   const slots = useSelfDoseSlots(selfDoseSlots, session);
@@ -27,32 +40,38 @@ export function AccountMemberReminderPanel({ session }: { session: ProfileSessio
       </p>
     );
   }
-  const activeSlotCount = slots.query.data ? slots.query.data.length : null;
+  if (slots.query.isPending) {
+    return (
+      <div className="flex flex-col gap-3">
+        <p role="status" className="text-caption text-text-secondary">
+          Đang tải khung giờ nhắc…
+        </p>
+        {MEMBER_PRIVACY_NOTE}
+        <div>{MEMBER_NOTIFICATIONS_LINK}</div>
+      </div>
+    );
+  }
+  if (slots.query.isError) {
+    return (
+      <div role="alert" className="reminder-callout reminder-callout-danger flex-col gap-3 text-body">
+        <p className="font-medium">{slots.query.error.message}</p>
+        <Button variant="secondary" onClick={() => void slots.query.refetch()}>
+          Thử lại
+        </Button>
+      </div>
+    );
+  }
   return (
-    <div className="flex flex-col gap-4">
-      <ReminderSettingSection
-        title="Khung giờ nhắc"
-        subtitle="4 buổi trong ngày · Giờ Việt Nam"
-        badge={activeSlotCount !== null ? `${activeSlotCount}/4 buổi` : undefined}
-        query={slots.query}
-        loadingText="Đang tải khung giờ nhắc…"
-      >
-        {(saved) => (
-          <DoseSlotSettingsForm
-            key={`self:${saved.map((item) => `${item.slot}=${item.time}`).join(',')}`}
-            saved={saved}
-            pending={slots.save.isPending}
-            serverError={slots.save.error?.message ?? null}
-            done={slots.save.isSuccess}
-            submitLabel="Lưu giờ nhắc thuốc"
-            onSubmit={(value) => slots.save.mutate(value)}
-          />
-        )}
-      </ReminderSettingSection>
-      <p className="text-caption text-text-secondary">
-        Thông báo nhắc sẽ gửi trực tiếp tới tài khoản của bạn.
-      </p>
-      <ReminderDeviceLink csrf={session.csrfToken} />
-    </div>
+    <DoseSlotSettingsForm
+      key={`self:${slots.query.data.map((item) => `${item.slot}=${item.time}`).join(',')}`}
+      saved={slots.query.data}
+      pending={slots.save.isPending}
+      serverError={slots.save.error?.message ?? null}
+      done={slots.save.isSuccess}
+      submitLabel="Lưu giờ nhắc thuốc"
+      footerNote={MEMBER_PRIVACY_NOTE}
+      footerLink={MEMBER_NOTIFICATIONS_LINK}
+      onSubmit={(value) => slots.save.mutate(value)}
+    />
   );
 }

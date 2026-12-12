@@ -58,7 +58,7 @@ export function reminderLayoutCases() {
         document.documentElement.style.fontSize = '200%';
       });
       await page.goto(`/profiles/${REMINDER_PROFILE_ID}/reminders`);
-      await expect(page.getByRole('heading', { name: 'Khung giờ nhắc', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Cài đặt giờ nhắc thuốc', exact: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
   }

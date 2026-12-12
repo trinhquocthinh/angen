@@ -124,10 +124,14 @@ describe('TC-816 & SPEC-081 — Thẻ Cài đặt giờ nhắc thuốc tại /ac
     expect(html).toContain('href="/profiles"');
   });
 
-  it('member liên kết hồ sơ thấy khung giờ và không hiện chọn người nhận; member chưa liên kết thấy thông báo trung tính', () => {
+  it('member liên kết hồ sơ thấy khung giờ phẳng không màn hình khóa giả; member chưa liên kết thấy thông báo trung tính', () => {
     const linkedHtml = renderBody(memberSession, []);
-    expect(linkedHtml).toContain('Khung giờ nhắc');
-    expect(linkedHtml).toContain('Thông báo nhắc sẽ gửi trực tiếp tới tài khoản của bạn.');
+    expect(linkedHtml).not.toContain('reminder-lockscreen-stage');
+    expect(linkedHtml).not.toContain('Đến giờ dùng thuốc');
+    expect(linkedHtml).toContain(
+      'Nhắc thuốc gửi tới tài khoản liên kết · Màn hình khóa không hiện tên người hay tên thuốc',
+    );
+    expect(linkedHtml).toContain('href="/notifications"');
     expect(linkedHtml).not.toContain('Người nhận nhắc');
     expect(linkedHtml).not.toContain('role="tablist"');
 
@@ -136,6 +140,6 @@ describe('TC-816 & SPEC-081 — Thẻ Cài đặt giờ nhắc thuốc tại /ac
       [],
     );
     expect(unlinkedHtml).toContain('Tài khoản chưa liên kết hồ sơ sức khỏe.');
-    expect(unlinkedHtml).not.toContain('Khung giờ nhắc');
+    expect(unlinkedHtml).not.toContain('Cài đặt thông báo');
   });
 });
