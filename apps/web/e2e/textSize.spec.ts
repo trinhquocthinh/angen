@@ -102,3 +102,38 @@ for (const largeText of [false, true]) {
     });
   }
 }
+
+for (const viewport of [
+  { label: '360px', width: 360, height: 800 },
+  { label: '1280px', width: 1280, height: 800 },
+]) {
+  test(`E37-S4-T7: thứ tự 5 nhóm ưu tiên và thẻ Cỡ chữ trên /account (${viewport.label})`, async ({
+    page,
+  }) => {
+    const state = await householdStartFixture(page);
+    state.family = true;
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('/account');
+
+    const heading = page.getByRole('heading', { name: 'Tài khoản', exact: true });
+    const profileSection = page.locator('.account-settings > section').first();
+    const textSizeSection = page.getByRole('region', { name: 'Cỡ chữ & Chế độ dễ đọc' });
+    const reminderSection = page.getByRole('region', { name: 'Cài đặt giờ nhắc thuốc' });
+    await expect(profileSection).toContainText('Tên hiển thị');
+    await expect(textSizeSection).toContainText('Cỡ chữ & Chế độ dễ đọc');
+    await expect(reminderSection).toContainText('Cài đặt giờ nhắc thuốc');
+
+    const headingBox = (await heading.boundingBox())!;
+    const profileBox = (await profileSection.boundingBox())!;
+    const textSizeBox = (await textSizeSection.boundingBox())!;
+    const reminderBox = (await reminderSection.boundingBox())!;
+    expect(profileBox.y).toBeGreaterThanOrEqual(headingBox.y + headingBox.height - 2);
+    expect(textSizeBox.y).toBeGreaterThan(profileBox.y);
+    expect(reminderBox.y).toBeGreaterThan(textSizeBox.y);
+
+    const toggle = textSizeSection.getByRole('switch', { name: 'Chữ lớn', exact: true });
+    await toggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'large');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

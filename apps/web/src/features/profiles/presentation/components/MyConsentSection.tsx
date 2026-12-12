@@ -12,12 +12,14 @@ export function MyConsentSection({
   open,
   setOpen,
   showCard,
+  embedded = false,
 }: {
   repository: MyConsentRepository;
   session: ProfileSession;
   open: boolean;
   setOpen: (open: boolean) => void;
   showCard: boolean;
+  embedded?: boolean;
 }) {
   const { consent, withdraw, unlink } = useMyConsent(repository, session);
   const [unlinking, setUnlinking] = useState(false);
@@ -33,6 +35,7 @@ export function MyConsentSection({
       {showCard && (
         <MyConsentCard
           profile={profile}
+          embedded={embedded}
           onWithdraw={() => setOpen(true)}
           onUnlink={() => setUnlinking(true)}
         />

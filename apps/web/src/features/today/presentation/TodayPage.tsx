@@ -5,6 +5,7 @@ import { useProfilesWorkspace } from '@src/features/profiles/application/useProf
 import { useProfileSessionRecovery } from '@src/features/profiles/application/useProfileSessionRecovery';
 import { createProfilesRepository } from '@src/features/profiles/infrastructure/createProfilesRepository';
 import { ProfileFrame } from '@src/features/profiles/presentation/components/ProfileFrame';
+import { RecipientNotice } from '@src/features/profiles/presentation/components/RecipientNotice';
 import { HomePage } from '@src/features/profiles/presentation/HomePage';
 import { TodayHeader } from './TodayHeader';
 import { WeeklyDosesBoard } from './WeeklyDosesBoard';
@@ -14,12 +15,9 @@ import './today.css';
 
 const repository = createProfilesRepository();
 
+// E37-S4-T7: chỉ main chưa có dữ liệu thuốc rơi về HomePage; member tuyệt đối không render HomePage.
 function shouldRedirectToHome(session: NonNullable<ReturnType<typeof useCurrentSession>['data']>): boolean {
-  return (
-    !session.family ||
-    session.hasMedicationData === false ||
-    (session.role !== 'main' && !session.account.healthProfileId)
-  );
+  return !session.family || (session.role === 'main' && session.hasMedicationData === false);
 }
 
 export function TodayPage() {
@@ -38,13 +36,17 @@ export function TodayPage() {
   }
   const main = session.role === 'main';
   const profiles = main && workspace.profiles.isSuccess ? workspace.profiles.data : [];
-  const singleProfileId = main && profiles.length === 1 ? (profiles[0]?.id ?? null) : null;
+  const hasLinkedProfile = Boolean(session.account.healthProfileId);
   const scopeKey = `${session.account.id}:${session.family?.id ?? ''}:${session.account.healthProfileId}`;
   return (
     <ProfileFrame session={session} profiles={profiles} logout={workspace.logout}>
       <div className="today-shell flex flex-col gap-5 font-sans text-body">
-        <TodayHeader main={main} />
-        <WeeklyDosesBoard key={scopeKey} session={session} singleProfileId={singleProfileId} />
+        <TodayHeader main={main} hasLinkedProfile={hasLinkedProfile} />
+        {!main && !hasLinkedProfile ? (
+          <RecipientNotice showLinks />
+        ) : (
+          <WeeklyDosesBoard key={scopeKey} session={session} />
+        )}
       </div>
       {(!main || !workspace.profiles.isPending) && (
         <OnboardingTour session={session} firstProfileId={profiles[0]?.id ?? null} />

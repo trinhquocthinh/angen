@@ -176,7 +176,7 @@ describe('SEO, GEO, CSP và tuân thủ y đức trang /gioi-thieu', () => {
     expect(readWebText('public/sitemap.xml').match(/<loc>[^<]+<\/loc>/g)).toEqual([
       `<loc>${canonical}</loc>`,
     ]);
-    expect(readWebText('public/sitemap.xml')).toContain('<lastmod>2026-12-01</lastmod>');
+    expect(readWebText('public/sitemap.xml')).toContain('<lastmod>2026-12-12</lastmod>');
 
     const robots = readWebText('public/robots.txt');
     expect(robots).toContain('User-agent: *');

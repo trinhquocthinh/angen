@@ -1,7 +1,9 @@
 import type { ComponentProps } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import type { components } from '@src/shared/api/schema.gen';
+import { profileScopeKey } from '@src/features/profiles/application/profileScopeKey';
 import { TextSizeProvider } from '@src/shared/accessibility/TextSizeProvider';
 import { ThemeProvider } from '@src/shared/theme/ThemeProvider';
 import { AccountSettingsView } from './AccountSettingsView';
@@ -28,18 +30,33 @@ function renderView(
   initialEditing = false,
   profiles: { id: string; displayName: string; hasLinkedAccount: boolean }[] = [],
 ) {
-  return renderToStaticMarkup(
-    <TextSizeProvider>
-      <ThemeProvider>
-        <AccountSettingsView
-          session={session}
-          profiles={profiles}
-          onRefreshSession={vi.fn(async () => {})}
-          initialEditing={initialEditing}
-        />
-      </ThemeProvider>
-    </TextSizeProvider>,
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+  if (session.family && session.account.healthProfileId) {
+    client.setQueryData([...profileScopeKey(session), 'my-consent'], {
+      profile: {
+        id: session.account.healthProfileId,
+        displayName: session.account.displayName,
+        consentStatus: 'confirmed',
+        withdrawnAt: null,
+      },
+    });
+  }
+  const html = renderToStaticMarkup(
+    <QueryClientProvider client={client}>
+      <TextSizeProvider>
+        <ThemeProvider>
+          <AccountSettingsView
+            session={session}
+            profiles={profiles}
+            onRefreshSession={vi.fn(async () => {})}
+            initialEditing={initialEditing}
+          />
+        </ThemeProvider>
+      </TextSizeProvider>
+    </QueryClientProvider>,
   );
+  client.clear();
+  return html;
 }
 
 it('hiển thị thẻ hồ sơ, email chưa xác minh (Đồng quản lý), mật khẩu, nền giao diện, dữ liệu của tôi và xoá tài khoản', () => {
@@ -190,4 +207,41 @@ it('form thêm/đổi email có đủ hai ô Email mới, Mật khẩu hiện t�
   expect(html).toContain('Lưu email');
   expect(html).toContain('Huỷ');
   expect(html).not.toContain('Lưu &amp; Xác minh');
+});
+
+it('E37-S4-T7: sắp xếp đúng 5 nhóm ưu tiên trên /account và tích hợp đồng thuận trong thẻ đầu', () => {
+  for (const current of [
+    baseSession,
+    { ...baseSession, authMethod: 'google' as const, hasLocalCredential: false },
+  ]) {
+    const html = renderView(current);
+    const positions = [
+      html.indexOf('<h1 class="account-settings-heading">Tài khoản</h1>'),
+      html.indexOf('Tên hiển thị'),
+      html.indexOf('id="account-email-heading"'),
+      html.indexOf('Cỡ chữ &amp; Chế độ dễ đọc'),
+      html.indexOf('Nền giao diện'),
+      html.indexOf('Cài đặt giờ nhắc thuốc'),
+      html.indexOf('Hướng dẫn sử dụng'),
+      html.indexOf('Dữ liệu của tôi'),
+    ];
+    expect(positions[0]).toBeGreaterThanOrEqual(0);
+    for (let i = 1; i < positions.length; i += 1) expect(positions[i]).toBeGreaterThan(positions[i - 1]!);
+  }
+  const linkedMemberHtml = renderView({
+    ...baseSession,
+    role: 'member',
+    account: { ...baseSession.account, healthProfileId: 'prof-me', displayName: 'Minh Châu' },
+  });
+  expect(linkedMemberHtml).toContain('Đồng thuận lưu thông tin sức khỏe');
+  expect(linkedMemberHtml).toContain('Rút đồng thuận');
+  expect(linkedMemberHtml).toContain('Gỡ liên kết');
+  const unlinkedMemberHtml = renderView({
+    ...baseSession,
+    role: 'member',
+    account: { ...baseSession.account, healthProfileId: null },
+  });
+  expect(unlinkedMemberHtml).toContain(
+    'Tài khoản chưa liên kết hồ sơ sức khỏe — chỉ nhận thông báo nhắc thuốc.',
+  );
 });

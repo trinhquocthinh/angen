@@ -15,14 +15,16 @@ export function DoseSlotTile({ id, slot, label, value, invalid, onChange }: Prop
   const tileTone = invalid ? 'reminder-slot-tile-invalid' : active ? 'reminder-slot-tile-active' : '';
   return (
     <div className={`reminder-slot-tile ${tileTone}`}>
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 lg:flex-col lg:items-start">
+        <div className="flex min-w-0 items-center gap-2">
           <SlotBadgeIcon slot={slot} />
-          <label htmlFor={id} className="text-body font-semibold text-text-primary">
+          <label htmlFor={id} className="whitespace-nowrap text-body font-semibold text-text-primary">
             {label}
           </label>
         </div>
-        <span className={`reminder-pill ${active ? '' : 'reminder-pill-muted'}`}>
+        <span
+          className={`reminder-pill shrink-0 whitespace-nowrap px-2.5 ${active ? '' : 'reminder-pill-muted'}`}
+        >
           {active ? 'Đang bật' : 'Bỏ trống'}
         </span>
       </div>

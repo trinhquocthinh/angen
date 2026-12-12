@@ -71,7 +71,7 @@ export async function seedDemoDoses(ctx: SeedDemoContext, courses: Courses) {
   const scope = { familyId: ctx.familyId, healthProfileId: ctx.profileId };
   for (const [slot, timeOfDay] of [
     ['morning', '07:30'],
-    ['evening', '20:00'],
+    ['evening', '20:30'],
   ] as const) {
     await ctx.writer.insert(doseSlots, { ...scope, slot, timeOfDay }, true);
   }

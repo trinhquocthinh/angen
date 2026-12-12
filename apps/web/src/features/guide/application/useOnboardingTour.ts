@@ -29,7 +29,12 @@ export function useOnboardingTour({
 } {
   const client = useQueryClient();
   const role = resolveTourRole(session);
-  const onTodayHome = pathname === '/' && search?.view !== 'profiles';
+  const onMemberFallbackHome =
+    role === 'member' &&
+    pathname === '/me/medications' &&
+    (session.hasMedicationData === false || !session.account.healthProfileId);
+  const onTodayHome =
+    (pathname === '/' && search?.view !== 'profiles') || pathname === '/me/week' || onMemberFallbackHome;
   const isReplay = search?.tour === '1' || search?.tour === 1;
   const mode: TourMode =
     !role || !onTodayHome

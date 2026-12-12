@@ -1,6 +1,23 @@
+import { useState } from 'react';
 import type { AccountProfileModel } from '@src/features/account/application/accountProfileModel';
+import type { ProfileSession } from '@src/features/profiles/application/ports';
+import { createMyConsentRepository } from '@src/features/profiles/infrastructure/createMyConsentRepository';
+import { MyConsentSection } from '@src/features/profiles/presentation/components/MyConsentSection';
 
-export function AccountProfileCard({ profile }: { profile: AccountProfileModel }) {
+const consentRepository = createMyConsentRepository();
+
+export function AccountProfileCard({
+  profile,
+  session,
+}: {
+  profile: AccountProfileModel;
+  session?: ProfileSession;
+}) {
+  const [withdrawing, setWithdrawing] = useState(false);
+  const showConsent = Boolean(session?.family && session.account.healthProfileId);
+  const showUnlinkedMember = Boolean(
+    session?.family && session.role === 'member' && !session.account.healthProfileId,
+  );
   return (
     <section className="account-card account-profile-card" aria-labelledby="account-profile-heading">
       <h2 id="account-profile-heading" className="sr-only">
@@ -29,6 +46,21 @@ export function AccountProfileCard({ profile }: { profile: AccountProfileModel }
           </div>
         </div>
       </div>
+      {showConsent && session && (
+        <MyConsentSection
+          repository={consentRepository}
+          session={session}
+          open={withdrawing}
+          setOpen={setWithdrawing}
+          showCard
+          embedded
+        />
+      )}
+      {showUnlinkedMember && (
+        <p className="border-t border-border pt-4 text-caption text-text-secondary">
+          Tài khoản chưa liên kết hồ sơ sức khỏe — chỉ nhận thông báo nhắc thuốc.
+        </p>
+      )}
     </section>
   );
 }

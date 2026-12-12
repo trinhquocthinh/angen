@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toDoseSlotForm, validateDoseSlotForm } from './doseSlotForm';
+import { DEFAULT_DOSE_SLOT_FORM, toDoseSlotForm, validateDoseSlotForm } from './doseSlotForm';
 
 const emptyDoseSlotForm = { morning: '', noon: '', afternoon: '', evening: '' };
 
@@ -23,7 +23,17 @@ describe('Form khung giờ buổi (SPEC-025)', () => {
       slots: { noon: '11:30' },
     });
   });
-  it('dựng form từ dữ liệu đã lưu, buổi chưa có để trống', () => {
+  it('Phương án A: khi chưa lưu buổi nào (saved=[]) tự điền sẵn 4 mốc mặc định 07:30 · 12:00 · 17:00 · 20:30', () => {
+    expect(DEFAULT_DOSE_SLOT_FORM).toEqual({
+      morning: '07:30',
+      noon: '12:00',
+      afternoon: '17:00',
+      evening: '20:30',
+    });
+    expect(toDoseSlotForm([])).toEqual(DEFAULT_DOSE_SLOT_FORM);
+    expect(toDoseSlotForm([], false)).toEqual(emptyDoseSlotForm);
+  });
+  it('dựng form từ dữ liệu đã lưu (saved.length > 0), buổi chưa có để trống', () => {
     expect(toDoseSlotForm([{ slot: 'noon', time: '11:30' }])).toEqual({
       ...emptyDoseSlotForm,
       noon: '11:30',
