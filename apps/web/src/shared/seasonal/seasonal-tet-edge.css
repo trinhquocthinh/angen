@@ -1,0 +1,256 @@
+/* Mẫu 3 Tết Nguyên Đán: Cành mai vàng & đào hồng, tràng pháo góc, pháo hoa pastel và mũ hoa tab đang chọn. */
+.seasonal-tet-edge,
+.seasonal-tet-desktop-top,
+.seasonal-tet-cracker-left,
+.seasonal-tet-cracker-right,
+.seasonal-tet-mobile-bar,
+.seasonal-tet-drop-layer,
+.seasonal-tet-fw-layer {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.seasonal-tet-edge {
+  inset: 0;
+}
+
+.seasonal-tet-edge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.seasonal-tet-desktop-top {
+  inset: -11px 12px auto;
+  height: 30px;
+  z-index: 4;
+}
+
+.seasonal-tet-cracker-left,
+.seasonal-tet-cracker-right {
+  top: calc(100% - 4px);
+  width: 40px;
+  height: 68px;
+  z-index: 4;
+  transform-origin: 50% 4px;
+  animation: seasonal-tet-sway 4.4s ease-in-out infinite;
+}
+
+.seasonal-tet-cracker-left {
+  left: 20px;
+}
+
+.seasonal-tet-cracker-right {
+  right: 20px;
+  animation-delay: -2.2s;
+}
+
+.seasonal-tet-fw-layer {
+  inset: 0;
+  z-index: 5;
+}
+
+.seasonal-tet-fw-burst {
+  position: absolute;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: seasonal-tet-fw-pop var(--tet-fw-dur, 4s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: var(--tet-fw-delay, 0s);
+}
+
+.seasonal-tet-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seasonal-tet-spark-flash 1.8s ease-in-out infinite;
+}
+
+.seasonal-tet-spark.is-s2 {
+  animation-delay: -0.9s;
+}
+
+.seasonal-tet-spark.is-s3 {
+  animation-delay: -0.45s;
+}
+
+.seasonal-tet-drop-layer {
+  overflow: hidden;
+}
+
+.seasonal-tet-desktop-fall {
+  inset: -16px -18px auto;
+  height: 120px;
+  z-index: 3;
+  mask-image: linear-gradient(transparent, var(--color-shadow) 12% 82%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, var(--color-shadow) 12% 82%, transparent);
+}
+
+.seasonal-tet-mobile-fall {
+  inset: -58px 0 0;
+  z-index: 2;
+  mask-image: linear-gradient(transparent, var(--color-shadow) 16% 68%, transparent 94%);
+  -webkit-mask-image: linear-gradient(transparent, var(--color-shadow) 16% 68%, transparent 94%);
+}
+
+.seasonal-tet-drop {
+  position: absolute;
+  inset: 0 auto auto 0;
+  will-change: transform, opacity;
+  animation: seasonal-tet-drop-fall var(--tet-dur, 6.8s) linear infinite;
+  animation-delay: var(--tet-delay, 0s);
+}
+
+.seasonal-tet-drop-sway {
+  display: block;
+  width: var(--tet-size, 11px);
+  height: var(--tet-size, 11px);
+  will-change: transform;
+  animation: seasonal-tet-drop-sway var(--tet-sway-dur, 3.3s) ease-in-out infinite;
+  animation-delay: var(--tet-sway-delay, 0s);
+}
+
+.seasonal-tet-mobile-bar {
+  inset: -11px 0 auto;
+  height: 22px;
+  z-index: 4;
+}
+
+.seasonal-tet-cracker-a {
+  fill: var(--color-seasonal-tet-red);
+  stroke: var(--color-seasonal-tet-gold);
+  stroke-width: 0.75;
+}
+
+.seasonal-tet-cracker-b {
+  fill: var(--color-seasonal-tet-red-deep);
+  stroke: var(--color-seasonal-tet-gold);
+  stroke-width: 0.75;
+}
+
+.seasonal-tet-cord {
+  stroke: var(--color-seasonal-tet-gold);
+  stroke-linecap: round;
+}
+
+.seasonal-tet-fw-a {
+  stroke: var(--color-seasonal-tet-fw-1);
+}
+
+.seasonal-tet-fw-b {
+  stroke: var(--color-seasonal-tet-fw-2);
+}
+
+.seasonal-tet-fw-c {
+  stroke: var(--color-seasonal-tet-fw-3);
+}
+
+.seasonal-tet-fw-core {
+  fill: var(--color-seasonal-tet-spark-core);
+}
+
+.seasonal-tet-shred-red {
+  fill: var(--color-seasonal-tet-red);
+}
+
+.seasonal-tet-shred-gold {
+  fill: var(--color-seasonal-tet-gold);
+}
+
+@keyframes seasonal-tet-sway {
+  0%,
+  100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes seasonal-tet-fw-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.24) rotate(-8deg);
+  }
+  15% {
+    opacity: 0.94;
+    transform: scale(1.04) rotate(4deg);
+  }
+  36% {
+    opacity: 0.82;
+    transform: scale(1.14) rotate(12deg);
+  }
+  56% {
+    opacity: 0;
+    transform: scale(1.26) rotate(18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.24) rotate(-8deg);
+  }
+}
+
+@keyframes seasonal-tet-spark-flash {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.55) rotate(0deg);
+  }
+  38% {
+    opacity: 0.96;
+    transform: scale(1.22) rotate(22deg);
+  }
+  64% {
+    opacity: 0.34;
+    transform: scale(0.8) rotate(36deg);
+  }
+}
+
+@keyframes seasonal-tet-drop-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  14% {
+    opacity: var(--tet-op, 0.88);
+  }
+  82% {
+    opacity: var(--tet-op, 0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, var(--tet-end-y, 114px), 0);
+  }
+}
+
+@keyframes seasonal-tet-drop-sway {
+  0%,
+  100% {
+    transform: translate3d(calc(var(--tet-sway, 8px) * -1), 0, 0) rotate(-22deg);
+  }
+  50% {
+    transform: translate3d(var(--tet-sway, 8px), 0, 0) rotate(26deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .seasonal-tet-edge-bottom-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-tet-drop-layer {
+    display: none;
+  }
+  .seasonal-tet-cracker-left,
+  .seasonal-tet-cracker-right,
+  .seasonal-tet-fw-burst,
+  .seasonal-tet-spark {
+    animation: none;
+    transition: none;
+  }
+  .seasonal-tet-fw-burst {
+    opacity: 0.65;
+  }
+}

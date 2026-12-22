@@ -11,7 +11,11 @@ vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => vi.fn(),
   Link: ({ to, ...props }: ComponentProps<'a'> & { to: string }) => <a {...props} href={to} />,
 }));
-afterEach(() => clearPendingInvitation());
+afterEach(() => {
+  clearPendingInvitation();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 it('có form local, liên kết công khai và lỗi OIDC ngay dưới nút', () => {
   const client = new QueryClient();
   const html = renderToStaticMarkup(
@@ -68,5 +72,24 @@ it('có form local, liên kết công khai và lỗi OIDC ngay dưới nút', ()
   expect(inviteHtml.indexOf('Liên kết mời sẽ được giữ nguyên')).toBeLessThan(
     inviteHtml.indexOf('Hoặc tiếp tục với'),
   );
+  client.clear();
+});
+
+it('mùa Tết (tháng 1–2) áp dụng giao diện Login Mẫu 4 Ngọc Bích Pháo Hoa và Nón Lá trên logo', () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2027-01-18T10:00:00+07:00'));
+  vi.stubGlobal('window', { location: { search: '' } });
+
+  const client = new QueryClient();
+  const html = renderToStaticMarkup(
+    <QueryClientProvider client={client}>
+      <LoginPage />
+    </QueryClientProvider>,
+  );
+  expect(html).toContain('data-seasonal="tet"');
+  expect(html).toContain('login-tet-badge');
+  expect(html).toContain('Xuân Như Ý · Cùng Chăm Sóc, Cùng An Tâm');
+  expect(html).toContain('src="/images/seasonal/tet/logo-hat.svg"');
+  expect(html).toContain('/images/login/clay/desktop-medication.svg');
   client.clear();
 });

@@ -7,7 +7,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('Mũ Noel đặt trên góc logo SeasonalLogoHat', () => {
+describe('Phụ kiện lễ hội đặt trên góc logo SeasonalLogoHat', () => {
   it('hiển thị ảnh mũ Noel đặt tuyệt đối ở góc trên phải và ẩn khỏi trình đọc màn hình', () => {
     const html = renderToStaticMarkup(<SeasonalLogoHat active />);
 
@@ -18,8 +18,20 @@ describe('Mũ Noel đặt trên góc logo SeasonalLogoHat', () => {
     expect(html).toContain('pointer-events-none');
   });
 
-  it('không render khi tắt hoặc ngoài mùa Noel', () => {
+  it('hiển thị ảnh nón lá Tết Mẫu 3 trong mùa Tết (tháng 1–2) hoặc khi ép season="tet"', () => {
+    const forced = renderToStaticMarkup(<SeasonalLogoHat season="tet" />);
+    expect(forced).toContain('src="/images/seasonal/tet/logo-hat.svg"');
+    expect(forced).toContain('aria-hidden="true"');
+
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2027-01-25T10:00:00+07:00'));
+    vi.stubGlobal('window', { location: { search: '' } });
+    expect(renderToStaticMarkup(<SeasonalLogoHat />)).toContain('src="/images/seasonal/tet/logo-hat.svg"');
+  });
+
+  it('không render khi tắt hoặc ngoài các mùa lễ hội', () => {
     expect(renderToStaticMarkup(<SeasonalLogoHat active={false} />)).toBe('');
+    expect(renderToStaticMarkup(<SeasonalLogoHat season={null} />)).toBe('');
 
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-07-01T10:00:00+07:00'));

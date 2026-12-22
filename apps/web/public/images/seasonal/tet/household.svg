@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="t3h-wall" x1="24" y1="20" x2="24" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="72%" stop-color="#F2EAD9"/>
+      <stop offset="100%" stop-color="#DFD3BC"/>
+    </linearGradient>
+    <linearGradient id="t3h-roof" x1="24" y1="10" x2="24" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E745C"/>
+      <stop offset="55%" stop-color="#1D5946"/>
+      <stop offset="100%" stop-color="#103A2C"/>
+    </linearGradient>
+    <linearGradient id="t3h-chimney" x1="34" y1="8" x2="34" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D2EFE2"/>
+      <stop offset="100%" stop-color="#8BC7B0"/>
+    </linearGradient>
+    <linearGradient id="t3h-door" x1="24" y1="29" x2="24" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4B754"/>
+      <stop offset="60%" stop-color="#DF8E23"/>
+      <stop offset="100%" stop-color="#B0620E"/>
+    </linearGradient>
+  </defs>
+  <rect x="31.5" y="10.5" width="6.2" height="11" rx="1.8" fill="url(#t3h-chimney)"/>
+  <rect x="30.2" y="8.2" width="8.8" height="3.4" rx="1.7" fill="url(#t3h-chimney)"/>
+  <path d="M10 22.5L24 13L38 22.5V37.2C38 40 35.8 42 33 42H15C12.2 42 10 40 10 37.2V22.5Z" fill="url(#t3h-wall)"/>
+  <path d="M20 42V33.4C20 31.2 21.8 29.4 24 29.4C26.2 29.4 28 31.2 28 33.4V42H20Z" fill="url(#t3h-door)"/>
+  <path d="M6.2 23.6L21.9 11.4C23.1 10.4 24.9 10.4 26.1 11.4L41.8 23.6C43.1 24.6 42.4 26.8 40.7 26.8H37.8L24 16L10.2 26.8H7.3C5.6 26.8 4.9 24.6 6.2 23.6Z" fill="url(#t3h-roof)"/>
+  <g fill="#FF9BB3">
+    <circle cx="14.5" cy="17.3" r="1.6"/>
+    <circle cx="16.6" cy="18.8" r="1.6"/>
+    <circle cx="15.8" cy="21.3" r="1.6"/>
+    <circle cx="13.2" cy="21.3" r="1.6"/>
+    <circle cx="12.4" cy="18.8" r="1.6"/>
+  </g>
+  <circle cx="14.5" cy="19.5" r="1" fill="#D64A6F"/>
+  <g fill="#FAD04E">
+    <circle cx="24" cy="11.8" r="1.8"/>
+    <circle cx="26.3" cy="13.5" r="1.8"/>
+    <circle cx="25.4" cy="16.2" r="1.8"/>
+    <circle cx="22.6" cy="16.2" r="1.8"/>
+    <circle cx="21.7" cy="13.5" r="1.8"/>
+  </g>
+  <circle cx="24" cy="14.2" r="1.1" fill="#C84B28"/>
+  <g transform="translate(39.8 27.4) scale(0.92)">
+    <line x1="0" y1="-2" x2="0" y2="11.6" stroke="#F5C348" stroke-width="1.15"/>
+    <rect x="-4.4" y="0" width="4.4" height="2.4" rx="0.8" transform="rotate(-24 -2 1)" fill="#DF3830" stroke="#F6C858" stroke-width="0.45"/>
+    <rect x="0.2" y="2.2" width="4.4" height="2.4" rx="0.8" transform="rotate(24 2.4 3.4)" fill="#B5201C" stroke="#F6C858" stroke-width="0.45"/>
+    <rect x="-4.4" y="4.8" width="4.4" height="2.4" rx="0.8" transform="rotate(-24 -2 6)" fill="#DF3830" stroke="#F6C858" stroke-width="0.45"/>
+    <rect x="0.2" y="7" width="4.4" height="2.4" rx="0.8" transform="rotate(24 2.4 8.2)" fill="#B5201C" stroke="#F6C858" stroke-width="0.45"/>
+    <circle cx="0" cy="11.8" r="2" fill="#FFE074"/>
+    <circle cx="0" cy="11.8" r="0.9" fill="#FFFFFF"/>
+  </g>
+</svg>

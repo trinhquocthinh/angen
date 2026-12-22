@@ -7,8 +7,8 @@ import type { HealthProfile } from '../../application/ports';
 import { DesktopQuickSearch } from './DesktopQuickSearch';
 import { DesktopQuickSearchPanel } from './DesktopQuickSearchPanel';
 
-const season = vi.hoisted(() => ({ noel: false }));
-vi.mock('@src/shared/seasonal/useChristmasSeason', () => ({ useChristmasSeason: () => season.noel }));
+const season = vi.hoisted(() => ({ current: null as 'noel' | 'tet' | null }));
+vi.mock('@src/shared/seasonal/useSeasonalTheme', () => ({ useSeasonalTheme: () => season.current }));
 
 vi.mock('@tanstack/react-router', () => ({
   useLocation: () => ({ pathname: '/', search: {} }),
