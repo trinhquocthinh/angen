@@ -117,6 +117,32 @@
   --color-seasonal-flake-shadow: rgba(16, 74, 86, 0.28);
   --color-seasonal-dot-core: #f3fcff;
   --color-seasonal-dot-ring: rgba(34, 102, 114, 0.58);
+  /* Bảng màu Tết Nguyên Đán Mẫu 3 (mai vàng, đào hồng, tràng pháo & pháo hoa — theme sáng). */
+  --color-seasonal-tet-branch: #8c5a3c;
+  --color-seasonal-tet-mai: #f5bf38;
+  --color-seasonal-tet-dao: #ef7e9a;
+  --color-seasonal-tet-center-mai: #c84b28;
+  --color-seasonal-tet-center-dao: #c93b63;
+  --color-seasonal-tet-red: #cf312a;
+  --color-seasonal-tet-red-deep: #9c1d19;
+  --color-seasonal-tet-gold: #e6a92a;
+  --color-seasonal-tet-fw-1: #e89b24;
+  --color-seasonal-tet-fw-2: #e35d7f;
+  --color-seasonal-tet-fw-3: #2f8d72;
+  --color-seasonal-tet-spark-core: #fff9df;
+  --color-seasonal-tet-shadow: rgba(114, 52, 24, 0.22);
+  /* Bảng màu Login Tết Mẫu 4 (Ngọc Bích Pháo Hoa — dùng chung 2 chế độ vì cột thương hiệu luôn nền ngọc đậm). */
+  --color-login-tet-jade-start: #073329;
+  --color-login-tet-jade-mid: #0e4b3c;
+  --color-login-tet-jade-end: #062820;
+  --color-login-tet-ink: #f2fbf7;
+  --color-login-tet-muted: rgba(210, 238, 226, 0.88);
+  --color-login-tet-divider: rgba(255, 255, 255, 0.18);
+  --color-login-tet-gold-border: rgba(255, 214, 102, 0.34);
+  --color-login-tet-gold-soft: rgba(255, 214, 102, 0.16);
+  --color-login-tet-gold-text: #ffe082;
+  --color-login-tet-card-bg: rgba(255, 255, 255, 0.08);
+  --color-login-tet-logo-bg: #fffdf8;
 }
 
 :root[data-theme='dark'] {
@@ -187,4 +213,18 @@
   --color-seasonal-flake-shadow: rgba(6, 16, 15, 0.45);
   --color-seasonal-dot-core: #ffffff;
   --color-seasonal-dot-ring: rgba(159, 216, 236, 0.72);
+  /* Bảng màu Tết Nguyên Đán Mẫu 3 (mai vàng, đào hồng, tràng pháo & pháo hoa — theme tối). */
+  --color-seasonal-tet-branch: #b88463;
+  --color-seasonal-tet-mai: #ffd866;
+  --color-seasonal-tet-dao: #ff9eb7;
+  --color-seasonal-tet-center-mai: #e86b42;
+  --color-seasonal-tet-center-dao: #f05a84;
+  --color-seasonal-tet-red: #eb4b42;
+  --color-seasonal-tet-red-deep: #b82924;
+  --color-seasonal-tet-gold: #ffd466;
+  --color-seasonal-tet-fw-1: #ffd866;
+  --color-seasonal-tet-fw-2: #ff9ab5;
+  --color-seasonal-tet-fw-3: #78d8bc;
+  --color-seasonal-tet-spark-core: #ffffff;
+  --color-seasonal-tet-shadow: rgba(6, 12, 11, 0.58);
 }

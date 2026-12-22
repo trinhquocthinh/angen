@@ -3,8 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import { MobileBottomNav } from './MobileBottomNav';
 
-// Cố định ngoài mùa Noel để test không phụ thuộc ngày chạy.
-vi.mock('@src/shared/seasonal/useChristmasSeason', () => ({ useChristmasSeason: () => false }));
+// Cố định ngoài mùa lễ để test không phụ thuộc ngày chạy.
+vi.mock('@src/shared/seasonal/useSeasonalTheme', () => ({ useSeasonalTheme: () => null }));
 
 const location = vi.hoisted(() => ({ pathname: '/', search: {} as { view?: string } }));
 vi.mock('@tanstack/react-router', () => ({

@@ -1,13 +1,13 @@
+import type { SeasonalTheme } from './useSeasonalTheme';
+
 export type SeasonalNavIconId = 'today' | 'profiles' | 'documents' | 'household';
 
-const NOEL_NAV_ICON_SRC: Record<SeasonalNavIconId, string> = {
-  today: '/images/seasonal/noel/today.svg',
-  profiles: '/images/seasonal/noel/profiles.svg',
-  documents: '/images/seasonal/noel/documents.svg',
-  household: '/images/seasonal/noel/household.svg',
-};
+/** Chọn đường dẫn icon theo mùa lễ hội (Noel hoặc Tết), ngược lại giữ nguyên icon mặc định. */
+export function seasonalNavIconSrc(id: SeasonalNavIconId, season: SeasonalTheme, fallback: string): string {
+  return season ? `/images/seasonal/${season}/${id}.svg` : fallback;
+}
 
-/** Chọn đường dẫn icon Noel khi đang trong mùa lễ, ngược lại giữ nguyên icon mặc định. */
-export function seasonalNavIconSrc(id: SeasonalNavIconId, season: boolean, fallback: string): string {
-  return season ? NOEL_NAV_ICON_SRC[id] : fallback;
+/** Chọn đường dẫn icon nút Thêm đơn theo mùa lễ hội, trả null khi ngoài mùa. */
+export function seasonalAddIconSrc(season: SeasonalTheme): string | null {
+  return season ? `/images/seasonal/${season}/add.svg` : null;
 }

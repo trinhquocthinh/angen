@@ -4,9 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import { RoleNavigation } from './RoleNavigation';
 
-// Mặc định ngoài mùa Noel để test không phụ thuộc ngày chạy.
-const season = vi.hoisted(() => ({ noel: false }));
-vi.mock('@src/shared/seasonal/useChristmasSeason', () => ({ useChristmasSeason: () => season.noel }));
+// Mặc định ngoài mùa lễ để test không phụ thuộc ngày chạy.
+const season = vi.hoisted(() => ({ current: null as 'noel' | 'tet' | null }));
+vi.mock('@src/shared/seasonal/useSeasonalTheme', () => ({ useSeasonalTheme: () => season.current }));
 
 vi.mock('@tanstack/react-router', () => ({
   useLocation: () => ({ pathname: '/review', search: {} }),
@@ -36,13 +36,24 @@ it('điều hướng responsive giữ icon PNG, nhãn Chờ duyệt, số chờ 
 });
 
 it('mùa Noel (01/12 đến 26/12) đổi sang bộ icon Noel, thêm mũ tuyết tab và giữ nguyên nhãn', () => {
-  season.noel = true;
+  season.current = 'noel';
   const html = renderToStaticMarkup(<RoleNavigation />);
-  season.noel = false;
+  season.current = null;
   for (const name of ['today', 'profiles', 'documents', 'household', 'add']) {
     expect(html).toContain(`/images/seasonal/noel/${name}.svg`);
   }
   expect(html).toContain('seasonal-tab-snow-cap');
+  expect(html).not.toContain('>Thêm đơn</span>');
+});
+
+it('mùa Tết (tháng 1 đến hết tháng 2) đổi sang bộ icon Tết Mẫu 3, thêm nhánh hoa mai-đào tab và giữ nguyên nhãn', () => {
+  season.current = 'tet';
+  const html = renderToStaticMarkup(<RoleNavigation />);
+  season.current = null;
+  for (const name of ['today', 'profiles', 'documents', 'household', 'add']) {
+    expect(html).toContain(`/images/seasonal/tet/${name}.svg`);
+  }
+  expect(html).toContain('seasonal-tab-tet-cap');
   expect(html).not.toContain('>Thêm đơn</span>');
 });
 

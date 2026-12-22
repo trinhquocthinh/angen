@@ -1,0 +1,149 @@
+/* Màn Login Tết Nguyên Đán — Mẫu 4 (Ngọc Bích Pháo Hoa): giữ bản sắc xanh ngọc AN GEN, nổi bật pháo hoa & tràng pháo. */
+.login-shell-frame[data-seasonal='tet'] .login-brand-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    var(--color-login-tet-jade-start) 0%,
+    var(--color-login-tet-jade-mid) 55%,
+    var(--color-login-tet-jade-end) 100%
+  );
+  color: var(--color-login-tet-ink);
+}
+
+.login-shell-frame[data-seasonal='tet'] .login-brand-header,
+.login-shell-frame[data-seasonal='tet'] .login-tet-badge,
+.login-shell-frame[data-seasonal='tet'] .login-intro,
+.login-shell-frame[data-seasonal='tet'] .login-desktop-features,
+.login-shell-frame[data-seasonal='tet'] .login-brand-trust {
+  position: relative;
+  z-index: 2;
+}
+
+.login-shell-frame[data-seasonal='tet'] .login-logo-tile {
+  background: var(--color-login-tet-logo-bg);
+}
+
+.login-shell-frame[data-seasonal='tet'] .login-brand-caption,
+.login-shell-frame[data-seasonal='tet'] .login-mobile-tagline,
+.login-shell-frame[data-seasonal='tet'] .login-intro p,
+.login-shell-frame[data-seasonal='tet'] .login-brand-trust,
+.login-shell-frame[data-seasonal='tet'] .login-feature p {
+  color: var(--color-login-tet-muted);
+}
+
+.login-shell-frame[data-seasonal='tet'] .login-brand-trust {
+  border-top-color: var(--color-login-tet-divider);
+}
+
+.login-shell-frame[data-seasonal='tet'] .login-feature {
+  border: 1px solid var(--color-login-tet-gold-border);
+  background: var(--color-login-tet-card-bg);
+  color: var(--color-login-tet-ink);
+  box-shadow: none;
+}
+
+.login-shell-frame[data-seasonal='tet'] .login-feature-icon {
+  background: var(--color-login-tet-gold-soft);
+  color: var(--color-login-tet-gold-text);
+}
+
+.login-tet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-bottom: 18px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-login-tet-gold-border);
+  background: var(--color-login-tet-gold-soft);
+  color: var(--color-login-tet-gold-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.seasonal-tet-login-decor,
+.seasonal-tet-login-frame,
+.seasonal-tet-login-cracker,
+.seasonal-tet-login-fw-desktop,
+.seasonal-tet-login-fw-mobile {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.seasonal-tet-login-decor,
+.seasonal-tet-login-fw-desktop,
+.seasonal-tet-login-fw-mobile {
+  inset: 0;
+  z-index: 1;
+}
+
+.seasonal-tet-login-decor svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.seasonal-tet-login-frame {
+  inset: 12px;
+  border-radius: 22px;
+  border: 1px solid var(--color-login-tet-gold-border);
+}
+
+.seasonal-tet-login-cracker {
+  top: 4px;
+  right: 14px;
+  width: 38px;
+  height: 66px;
+  transform-origin: 50% 4px;
+  animation: seasonal-tet-sway 4.4s ease-in-out infinite;
+}
+
+/* Mobile (< 1024px): vòm xanh ngọc đậm bo góc dưới + pháo hoa hai bên logo, form nổi sạch phía dưới. */
+@media (max-width: 1023px) {
+  .login-shell-frame[data-seasonal='tet'] .login-brand-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 20px 30px;
+    margin-bottom: -14px;
+    border-radius: 28px 28px 24px 24px;
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-overlay) 18%, transparent);
+  }
+
+  .login-shell-frame[data-seasonal='tet'] .login-brand-header {
+    margin-bottom: 12px;
+  }
+
+  .login-shell-frame[data-seasonal='tet'] .login-tet-badge {
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .login-shell-frame[data-seasonal='tet'] .login-form-panel {
+    position: relative;
+    z-index: 3;
+  }
+
+  .seasonal-tet-login-frame,
+  .seasonal-tet-login-cracker,
+  .seasonal-tet-login-fw-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .seasonal-tet-login-fw-mobile {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-tet-login-cracker {
+    animation: none;
+  }
+}

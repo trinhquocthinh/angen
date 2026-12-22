@@ -1,6 +1,6 @@
 import type { NavigationItemId } from './navigationItems';
 import { seasonalNavIconSrc } from '@src/shared/seasonal/seasonalNavIcon';
-import { useChristmasSeason } from '@src/shared/seasonal/useChristmasSeason';
+import { useSeasonalTheme } from '@src/shared/seasonal/useSeasonalTheme';
 
 const NAV_ICON_SRC: Record<NavigationItemId, string> = {
   today: '/icons/mobile-nav-today-3d.png',
@@ -11,11 +11,11 @@ const NAV_ICON_SRC: Record<NavigationItemId, string> = {
 
 // Bộ icon 3D đất sét đồng bộ bảng màu AN GEN cho thanh điều hướng di động.
 export function RoleNavigationIcon({ id, active }: { id: NavigationItemId; active: boolean }) {
-  const isNoel = useChristmasSeason();
+  const season = useSeasonalTheme();
   return (
     <img
       className="role-navigation-icon"
-      src={seasonalNavIconSrc(id, isNoel, NAV_ICON_SRC[id])}
+      src={seasonalNavIconSrc(id, season, NAV_ICON_SRC[id])}
       width="28"
       height="28"
       decoding="sync"
